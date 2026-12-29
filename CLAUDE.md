@@ -10,7 +10,7 @@ DiCanctor ("digital cancer detector") is a small-scale study of whether masked-e
 
 ## Current state
 
-Data download and patient-table scripts are in `scripts/` (see `data/README.md`). There are no build, lint or test commands or environment file yet. Add the real commands here once they exist.
+Data download and patient-table scripts are in `scripts/` (see `data/README.md`). The environment is managed by `uv` (`pyproject.toml`, `uv.lock`, Python 3.12, PyTorch 2.15 with CUDA 13.2). Set it up with `uv sync --locked` and run code with `uv run python <script>`. PyTorch is held at 2.15 because `torchsurv` 0.2.0 does not import with 2.16. There are no tests or lint commands yet; add them here once they exist.
 
 ## Ground rules
 
