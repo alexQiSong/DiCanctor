@@ -29,7 +29,7 @@ def read_expression(samples: list[str]) -> pd.DataFrame:
     x = pd.read_csv(RAW / "tcga_RSEM_gene_tpm.gz", sep="\t", index_col=0,
                     usecols=["sample", *samples], dtype={s: np.float32 for s in samples})
     x = np.log2(2.0 ** x - 0.001 + 1).astype(np.float32)  # log2(TPM+0.001) -> log2(TPM+1)
-    return x.T
+    return x[samples].T  # usecols keeps file order, so reorder to the requested samples
 
 
 if __name__ == "__main__":
@@ -40,7 +40,8 @@ if __name__ == "__main__":
     assert clin.index.is_unique  # one primary sample per patient
 
     expr = read_expression(clin["sample"].tolist())
-    expr.index = clin.index  # same row order as clin: patient IDs
+    assert list(expr.index) == list(clin["sample"])  # rows must match before relabeling
+    expr.index = clin.index  # patient IDs
     clin = clin.rename(columns={"cancer type abbreviation": "cancer_type",
                                 "age_at_initial_pathologic_diagnosis": "age",
                                 "ajcc_pathologic_tumor_stage": "stage"})

@@ -10,7 +10,7 @@ DiCanctor ("digital cancer detector") is a small-scale study of whether masked-e
 
 ## Current state
 
-Data download and patient-table scripts are in `scripts/` (see `data/README.md`). The environment is managed by `uv` (`pyproject.toml`, `uv.lock`, Python 3.12, PyTorch 2.15 with CUDA 13.2). Set it up with `uv sync --locked` and run code with `uv run python <script>`. PyTorch is held at 2.15 because `torchsurv` 0.2.0 does not import with 2.16. There are no tests or lint commands yet; add them here once they exist.
+Data download and patient-table scripts are in `scripts/` (see `data/README.md`). The environment is managed by `uv` (`pyproject.toml`, `uv.lock`, Python 3.12, PyTorch 2.15 with CUDA 13.2). Set it up with `uv sync --locked` and run code with `uv run python <script>`. PyTorch is held at 2.15 because `torchsurv` 0.2.0 does not import with 2.16. Run tests with `uv run pytest`. Build data with `scripts/build_patient_table.py`, then splits and gene lists with `scripts/make_splits.py`; load them with `load_split` in `scripts/splits.py`. There is no lint command.
 
 ## Ground rules
 
@@ -25,9 +25,10 @@ These determine whether the results are valid. Do not trade them for speed or a 
 
 - One primary tumor sample per patient; drop normal-adjacent, metastatic, recurrent and duplicate aliquots.
 - Split by patient, stratified by cancer type (and event status where possible), **before** computing any preprocessing statistic.
-- HVG selection (2,000 genes), z-score mean/std and pretraining use training-split patients only. Save the gene list and scaling parameters with the model.
+- HVG selection (2,000 genes; default `within`, the equal-weight mean of within-type variances over the 18 eligible types; `pooled` is the comparison), z-score mean/std and pretraining use training-split patients only. Save the gene list and scaling parameters with the model.
 - All hyperparameters are chosen on validation. The test split is used once, for final reporting.
-- Repeat over 3 to 5 split seeds. Each split has its own HVGs and scaling, so it needs its own pretraining run.
+- Cancer types with at least 50 OS deaths (OS time > 0; 18 types) are split 60/20/20 by cancer type and OS status. The other 15 types are split 75/25 into train/validation and are never tested.
+- Repeat over 5 split seeds. Each split has its own HVGs and scaling, so it needs its own pretraining run.
 - Every method gets the same splits, baseline snapshot, metric and tuning budget.
 - Primary metric: C-index within each cancer type (Harrell's, Uno's as a check), then summarized across types, with bootstrap confidence intervals. Pooled pan-cancer C-index is secondary only.
 - Label-efficiency fractions (1/5/10/100%) apply to downstream labels, not to pretraining.
