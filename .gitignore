@@ -1,0 +1,12 @@
+tcga_ssl_survival_project_plan.md
+data/*
+!data/README.md
+
+# environments, caches, checkpoints, large files
+.venv/
+__pycache__/
+checkpoints/
+*.pt
+*.ckpt
+*.parquet
+*.gz
