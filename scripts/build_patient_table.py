@@ -45,6 +45,7 @@ if __name__ == "__main__":
     clin = clin.rename(columns={"cancer type abbreviation": "cancer_type",
                                 "age_at_initial_pathologic_diagnosis": "age",
                                 "ajcc_pathologic_tumor_stage": "stage"})
+    clin["stage"] = clin["stage"].where(clin["stage"].str.startswith("Stage", na=False), clin["clinical_stage"])
     clin["site"] = clin["sample"].str[5:7]  # tissue source site, for the confounding check
     cols = ["sample", "cancer_type", "age", "gender", "stage", "site", "OS", "OS.time", "PFI", "PFI.time"]
     clin[cols].to_parquet(OUT / "clinical.parquet")

@@ -1,5 +1,6 @@
 # DiCanctor
-DiCanctor stands for "digital cancer detector". DiCanctor is a transformer-based prognostic and diagnostic tool for cancers.
+DiCanctor stands for "digital cancer detector". DiCanctor is a transformer-based tool for classifying cancer types and predicting patient survival outcomes, using tissue specific expression data.    
+This repository is under active development. The instructions below might not be applicable as new updates come in. 
 
 ## Setup
 

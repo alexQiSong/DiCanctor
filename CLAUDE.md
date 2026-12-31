@@ -10,7 +10,7 @@ DiCanctor ("digital cancer detector") is a small-scale study of whether masked-e
 
 ## Current state
 
-Data download and patient-table scripts are in `scripts/` (see `data/README.md`). The environment is managed by `uv` (`pyproject.toml`, `uv.lock`, Python 3.12, PyTorch 2.15 with CUDA 13.2). Set it up with `uv sync --locked` and run code with `uv run python <script>`. PyTorch is held at 2.15 because `torchsurv` 0.2.0 does not import with 2.16. Run tests with `uv run pytest`. Build data with `scripts/build_patient_table.py`, then splits and gene lists with `scripts/make_splits.py`; load them with `load_split` in `scripts/splits.py`. There is no lint command.
+Data download and patient-table scripts are in `scripts/` (see `data/README.md`). The environment is managed by `uv` (`pyproject.toml`, `uv.lock`, Python 3.12, PyTorch 2.15 with CUDA 13.2). Set it up with `uv sync --locked` and run code with `uv run python <script>`. PyTorch is held at 2.15 because `torchsurv` 0.2.0 does not import with 2.16. Run tests with `uv run pytest`. Build data with `scripts/build_patient_table.py`, then splits and gene lists with `scripts/make_splits.py`; load them with `load_split` in `scripts/splits.py`. Survival baselines B1 to B3 (stratified pan-cancer Cox, validation only) run with `scripts/run_baselines.py`. There is no lint command.
 
 ## Ground rules
 
